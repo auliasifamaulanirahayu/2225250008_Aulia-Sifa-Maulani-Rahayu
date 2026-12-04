@@ -20,7 +20,7 @@ level 3 (bentuk tidak biasa, mis. konstanta di kiri: 16 = 3x − 5). Panjang cer
 level 2 ≤ 3 kalimat, level 3 ≤ 4 kalimat (A4). Soal literasi (Mission 07) boleh ≤ 5 kalimat plus tabel kecil.
 
 "Pindah ruas" hanya boleh disebut mulai Mission 06 (diuji otomatis di `engine.test.js`). Validator juga
-memastikan setiap misi dimulai dengan contoh lengkap lalu contoh bertahap, serta punya `title`, `goal`, `intro`.
+memastikan setiap misi dimulai dengan contoh lengkap lalu contoh bertahap, serta punya `title`, `goal`, `intro`, `meaning`, `principle` (MLE model RMT, lihat RMT.md).
 
 ## 2. Tipe soal
 

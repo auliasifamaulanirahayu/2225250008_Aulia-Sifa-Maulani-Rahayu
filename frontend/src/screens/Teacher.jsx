@@ -10,6 +10,7 @@ import { Screen, Feedback, ConfirmButton, toast, Loading, EmptyState, Sheet } fr
 import { dayDiff, todayStr } from '../engine/xp.js';
 import { WORLDS } from '../content.js';
 import { METRIC_LABEL } from './Team.jsx';
+import { PHASES, PHASE_KEYS, MEDIATION, phaseOf, phaseErrorRates, weakestPhase } from '../engine/rmt.js';
 
 const STAGE_NAME = { understand: 'Pahami', model: 'Modelkan', solve: 'Selesaikan', check: 'Periksa' };
 const MISCONCEPTION = {
@@ -293,6 +294,8 @@ export function TeacherClass() {
 
   const totalProblems = WORLDS.reduce((s, w) => s + w.problems.length, 0);
   const rates = prog.stage_error_rate || {};
+  const phaseRates = phaseErrorRates(rates);
+  const weakPhase = weakestPhase(phaseRates);
   const mis = Object.entries(prog.misconceptions || {}).sort((a, b) => b[1] - a[1]);
 
   return (
@@ -359,6 +362,29 @@ export function TeacherClass() {
               </div>
             );
           })}
+        </section>
+        <section className="card">
+          <h2>Diagnosis fase kognitif (RMT)</h2>
+          <p className="muted small">Input = mengumpulkan informasi, Elaborasi = mengolah, Output = memeriksa & menyampaikan.</p>
+          {PHASE_KEYS.map((k) => {
+            const r = phaseRates[k];
+            return (
+              <div className="bar-row" key={k}>
+                <span>{PHASES[k].name}</span>
+                <div className="bar">
+                  <div className="bar-fill" style={{ width: `${Math.round((r ?? 0) * 100)}%` }} />
+                </div>
+                <strong>{r === null ? '-' : `${Math.round(r * 100)}%`}</strong>
+              </div>
+            );
+          })}
+          {weakPhase ? (
+            <p className="small">
+              <strong>Saran mediasi ({PHASES[weakPhase].name}):</strong> {MEDIATION[weakPhase]}
+            </p>
+          ) : (
+            <p className="muted small">Belum ada data kesalahan.</p>
+          )}
         </section>
         <section className="card">
           <h2>Miskonsepsi terbanyak</h2>
@@ -436,7 +462,7 @@ export function TeacherClass() {
                     <td className="num">{st.stars}</td>
                     <td className="num">{streakFrom(st.main_days)}</td>
                     <td className="num">{st.week_xp}</td>
-                    <td>{STAGE_NAME[st.weak_stage] || '-'}</td>
+                    <td>{STAGE_NAME[st.weak_stage] ? `${STAGE_NAME[st.weak_stage]} (${PHASES[phaseOf(st.weak_stage)].name})` : '-'}</td>
                     <td title={MISCONCEPTION[st.top_misconception] || ''}>{st.top_misconception || '-'}</td>
                     {cls.research_mode && (
                       <td>

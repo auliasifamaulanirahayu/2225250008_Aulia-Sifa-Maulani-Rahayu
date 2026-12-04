@@ -4,14 +4,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useAppState, saveSettings } from '../state.js';
 import { PROBLEMS, WORLDS, LESSONS, worldOf, worldStats, missionLabel, TYPE_LABEL } from '../content.js';
-import { ensureDaily, finishWarmup, recordAttempt, unlocked, lastResult, recommendation } from '../game.js';
+import { ensureDaily, finishWarmup, recordAttempt, recordReflection, unlocked, lastResult, recommendation } from '../game.js';
+import { PHASES, REFLECT_HARD, REFLECT_NEXT } from '../engine/rmt.js';
 import { Planet } from '../components/GalaxyArt.jsx';
 import { TutorChat } from '../components/TutorChat.jsx';
 import { levelInfo, visibleStreak, todayStr } from '../engine/xp.js';
 import { missionComplete, UNLOCK_RATIO } from '../engine/mission-picker.js';
 import { makeWarmup } from '../engine/warmup.js';
 import { pretty } from '../engine/equation.js';
-import { Screen, ProgressBar, Speech, Stars, Sheet, EmptyState, Feedback, Mascot, Loading } from '../components/ui.jsx';
+import { Screen, ProgressBar, Speech, Stars, Sheet, EmptyState, Feedback, Mascot, Loading, Choices } from '../components/ui.jsx';
 import { InputPad } from '../components/Keypad.jsx';
 import { parseNumber } from './problem/stages.jsx';
 import { isStandalone } from '../pwa.js';
@@ -463,6 +464,16 @@ export function World() {
             <li key={g}>{g}</li>
           ))}
         </ul>
+        {w.meaning && (
+          <p className="mt-3 mb-0 text-sm">
+            <strong>💡 Mengapa penting?</strong> {w.meaning}
+          </p>
+        )}
+        {w.principle && (
+          <p className="mt-2 mb-0 text-sm">
+            <strong>🔁 Aturan umum:</strong> {w.principle}
+          </p>
+        )}
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" className="btn btn-ghost btn-small" onClick={() => setIntroOpen(true)}>
             📇 Materi singkat
@@ -567,6 +578,13 @@ export function Result() {
             Level {lvl.level}: {lvl.current}/{lvl.needed} XP
           </small>
         </div>
+        {r.kind === 'problem' && worldOf(r.world)?.principle && (
+          <div className="my-3 rounded-2xl border border-line bg-surface-2 p-3 text-left text-sm">
+            <strong className="block">🔁 Aturan umum yang kamu pakai</strong>
+            <span>{worldOf(r.world).principle}</span>
+          </div>
+        )}
+        {r.kind === 'problem' && r.reflect && <Reflection r={r} />}
         {r.badges.length > 0 && (
           <div className="new-badges">
             <h2>Lencana baru!</h2>
@@ -602,6 +620,40 @@ export function Result() {
         )}
       </div>
     </Screen>
+  );
+}
+
+// ---------------------------------------------------------------- Refleksi (RMT: Learning Activity → refleksi)
+function Reflection({ r }) {
+  const [hard, setHard] = useState(null);
+  const [next, setNext] = useState(null);
+  const [saved, setSaved] = useState(r.reflected);
+  if (saved) return <Feedback kind="good">📓 Refleksimu tersimpan di Jurnal Belajar (halaman Profil).</Feedback>;
+  const idOf = (list, text) => list.find((o) => o.text === text)?.id;
+  return (
+    <section className="my-3 rounded-2xl border border-line bg-surface-2 p-3 text-left" aria-labelledby="reflect-title">
+      <h2 id="reflect-title" className="m-0 text-base font-extrabold">📓 Refleksi singkat</h2>
+      {r.hardPhase && (
+        <p className="mt-1 mb-0 text-sm text-muted">
+          Catatan: kamu paling banyak mencoba ulang di fase {PHASES[r.hardPhase].name} ({PHASES[r.hardPhase].label.toLowerCase()}).
+        </p>
+      )}
+      <p className="mt-2 mb-1 text-sm font-bold">Bagian mana yang paling menantang?</p>
+      <Choices options={REFLECT_HARD.map((o) => o.text)} value={hard} onChange={setHard} />
+      <p className="mt-2 mb-1 text-sm font-bold">Lain kali, apa yang akan kamu lakukan?</p>
+      <Choices options={REFLECT_NEXT.map((o) => o.text)} value={next} onChange={setNext} />
+      <button
+        type="button"
+        className="btn btn-block mt-2"
+        disabled={!hard || !next}
+        onClick={async () => {
+          await recordReflection({ problemId: r.problemId, world: r.world, hard: idOf(REFLECT_HARD, hard), next: idOf(REFLECT_NEXT, next) });
+          setSaved(true);
+        }}
+      >
+        Simpan refleksi
+      </button>
+    </section>
   );
 }
 

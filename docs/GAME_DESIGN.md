@@ -24,7 +24,7 @@ Setiap hari pukul 00.00 waktu perangkat, 3 misi baru dibuat oleh `mission-picker
 | Misi | Isi | Durasi | XP |
 |---|---|---|---|
 | **Pemanasan** | 5 soal cepat operasi bilangan bulat / satu langkah PLSV | ± 2 menit | 10 |
-| **Misi Utama** | 1 masalah PBL dari misi aktif, alur 4 tahap | ± 7–10 menit | 30 (+10 bila tanpa petunjuk) |
+| **Misi Utama** | 1 masalah kontekstual (RMT) dari misi aktif, alur 4 tahap | ± 7–10 menit | 30 (+10 bila tanpa petunjuk) |
 | **Tantangan Tim** | 2 soal dari misi yang sudah dibuka; poinnya masuk ke target tim minggu ini | ± 5 menit | 20 |
 
 Aturan pemilihan:

@@ -4,6 +4,8 @@
   "topic": "Diketahui dan ditanya",
   "emoji": "🔭",
   "color": "#8EA6FF",
+  "meaning": "Sebelum menghitung, kumpulkan informasi dengan teliti. Salah membaca soal membuat semua langkah ikut salah.",
+  "principle": "Pada setiap soal: cari yang diketahui, tentukan yang ditanya, dan abaikan informasi yang tidak dipakai.",
   "goal": [
     "Menemukan informasi yang diketahui dalam soal cerita.",
     "Menentukan apa yang ditanyakan.",

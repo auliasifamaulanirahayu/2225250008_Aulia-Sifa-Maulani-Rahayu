@@ -323,9 +323,13 @@ def story(d: dict) -> dict:
 
 
 # ---------------------------------------------------------------- definisi misi (Mission Map)
+# RMT/MLE: "goal" = intensionalitas (tujuan), "meaning" = pemberian makna (mengapa penting),
+# "principle" = transendensi (aturan umum di luar soal itu). Lihat docs/RMT.md.
 # Field "world" pada soal = nomor misi (1–7). Nama field tidak diubah agar skema database & ekspor penelitian tetap.
 WORLD_META = {
     1: {"title": "Mengenal PLSV", "topic": "Bentuk PLSV dan timbangan seimbang", "emoji": "🪐", "color": "#52D9FF",
+        "meaning": "Pedagang di pasar menjaga timbangan tetap seimbang. Persamaan juga begitu: nilai kiri sama dengan kanan.",
+        "principle": "Persamaan tetap benar selama kita melakukan hal yang sama pada kedua ruas.",
         "goal": ["Mengenali bentuk PLSV.", "Menyelesaikan x + a = b dengan menjaga kedua ruas seimbang."],
         "intro": [
             {"term": "PLSV", "text": "Persamaan Linear Satu Variabel: ada tanda =, satu variabel, dan pangkat variabelnya satu."},
@@ -334,6 +338,8 @@ WORLD_META = {
             {"term": "Seimbang", "text": "Apa pun yang kamu lakukan pada ruas kiri, lakukan juga pada ruas kanan."},
         ]},
     2: {"title": "Memahami Variabel", "topic": "Variabel, koefisien, dan konstanta", "emoji": "📦", "color": "#B79BFF",
+        "meaning": "Kita sering mencari hal yang belum diketahui, misalnya harga satu jajanan. Variabel membantu menuliskannya.",
+        "principle": "Satu huruf mewakili satu bilangan yang sama di seluruh persamaan.",
         "goal": ["Memahami variabel sebagai wakil bilangan yang belum diketahui.",
                  "Menulis kalimat sehari-hari menjadi persamaan.", "Menyelesaikan ax = b."],
         "intro": [
@@ -343,6 +349,8 @@ WORLD_META = {
             {"term": "Suku", "text": "Bagian yang dipisah tanda + atau −. Pada 3x + 5 ada suku 3x dan 5."},
         ]},
     3: {"title": "Mengenali Informasi dalam Soal", "topic": "Diketahui dan ditanya", "emoji": "🔭", "color": "#8EA6FF",
+        "meaning": "Sebelum menghitung, kumpulkan informasi dengan teliti. Salah membaca soal membuat semua langkah ikut salah.",
+        "principle": "Pada setiap soal: cari yang diketahui, tentukan yang ditanya, dan abaikan informasi yang tidak dipakai.",
         "goal": ["Menemukan informasi yang diketahui dalam soal cerita.", "Menentukan apa yang ditanyakan.",
                  "Memilah informasi yang tidak dipakai."],
         "intro": [
@@ -351,6 +359,8 @@ WORLD_META = {
             {"term": "Teliti", "text": "Tidak semua informasi selalu dipakai. Pilih yang berhubungan dengan pertanyaan."},
         ]},
     4: {"title": "Soal Cerita menjadi Persamaan", "topic": "Memodelkan soal cerita", "emoji": "🛰️", "color": "#3156D9",
+        "meaning": "Persamaan adalah alat untuk mengubah cerita sehari-hari menjadi bahasa matematika.",
+        "principle": "Misalkan yang ditanya dengan x, lalu tulis hubungan dalam cerita sebagai persamaan.",
         "goal": ["Memisalkan hal yang ditanyakan dengan x.", "Menyusun persamaan dari hubungan dalam cerita."],
         "intro": [
             {"term": "Memisalkan", "text": "Pilih x sebagai hal yang ditanyakan, misalnya harga 1 buku."},
@@ -358,6 +368,8 @@ WORLD_META = {
             {"term": "Cek model", "text": "Bacakan persamaanmu dengan kata-kata. Apakah cocok dengan cerita?"},
         ]},
     5: {"title": "Menyelesaikan Persamaan", "topic": "Operasi pada kedua ruas", "emoji": "⚖️", "color": "#5EE6A0",
+        "meaning": "Dengan langkah yang teratur, soal sulit bisa diselesaikan tanpa coba-coba.",
+        "principle": "Buat x sendirian dengan operasi kebalikan pada kedua ruas, lalu periksa dengan substitusi.",
         "goal": ["Menyelesaikan ax + b = c dengan operasi pada kedua ruas.",
                  "Menyelesaikan persamaan dengan x di kedua ruas.", "Memeriksa jawaban dengan substitusi."],
         "intro": [
@@ -367,6 +379,8 @@ WORLD_META = {
         ]},
     6: {"title": "Memahami Perubahan Tanda", "topic": "Bilangan negatif dan jalan pintas pindah ruas", "emoji": "🔄",
         "color": "#FFB26B",
+        "meaning": "Suhu di bawah nol dan utang memakai bilangan negatif. Tanda yang tepat membuat jawaban tepat.",
+        "principle": "Pindah ruas mengubah tanda karena kita menambah atau mengurangi kedua ruas dengan bilangan yang sama.",
         "goal": ["Menyelesaikan persamaan yang memuat bilangan negatif.",
                  "Memahami jalan pintas pindah ruas sebagai hasil operasi kedua ruas."],
         "intro": [
@@ -375,6 +389,8 @@ WORLD_META = {
             {"term": "Hati-hati", "text": "−2x = 6 dibagi −2, jadi x = −3. Tanda ikut dibagi."},
         ]},
     7: {"title": "Tantangan PLSV", "topic": "Kurung, pecahan, dan masalah literasi", "emoji": "🏆", "color": "#C9B8FF",
+        "meaning": "Masalah nyata sering lebih rumit. Kamu memakai semua alat berpikir yang sudah dipelajari.",
+        "principle": "Sederhanakan dulu, selesaikan, periksa, lalu tafsirkan jawabannya di dunia nyata.",
         "goal": ["Menyelesaikan PLSV dengan tanda kurung dan pecahan.",
                  "Memecahkan masalah sehari-hari dan menafsirkan jawabannya."],
         "intro": [

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Produk | MATH-MISSION: game edukasi PLSV berbasis PBL dengan misi harian |
+| Produk | MATH-MISSION: game edukasi PLSV berbasis model Rigorous Mathematical Thinking (RMT) dengan misi harian |
 | Versi dokumen | 1.0 (perencanaan) |
 | Tanggal | 13 November 2026 |
 | Penyusun | Aulia Sifa Maulani Rahayu (2225250008) |
@@ -104,7 +104,7 @@ efektivitas dan beban kognitif.
 |---|---|---|---|
 | FR-01 | Onboarding & profil | 3 layar pengenalan singkat, pilih avatar dan nama panggilan | Wajib |
 | FR-02 | Login siswa | Daftar/masuk dengan kode kelas 6 karakter + nama panggilan + PIN 6 angka (Supabase Auth, tanpa email asli). Mode demo tanpa akun hanya tersedia bila server belum diatur | Wajib |
-| FR-03 | Misi harian | Setiap hari 3 misi: Pemanasan, Misi Utama (PBL), Tantangan Tim; dipilih otomatis sesuai progres | Wajib |
+| FR-03 | Misi harian | Setiap hari 3 misi: Pemanasan, Misi Utama (RMT), Tantangan Tim; dipilih otomatis sesuai progres | Wajib |
 | FR-04 | Mission Map | 7 misi berurutan (galaxy); misi berikutnya terbuka setelah ≥ 70% soal misi sebelumnya selesai; misi terkunci menampilkan alasannya; tiap misi punya tujuan, materi singkat, contoh, latihan, status | Wajib |
 | FR-05 | Alur soal 4 tahap | Pahami → Modelkan → Selesaikan → Periksa; satu tahap per layar | Wajib |
 | FR-06 | Timbangan Seimbang | Model visual persamaan; operasi dilakukan pada kedua ruas dengan animasi | Wajib |

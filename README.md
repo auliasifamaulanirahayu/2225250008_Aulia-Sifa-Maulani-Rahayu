@@ -1,6 +1,6 @@
 # MATH-MISSION
 
-**Game edukasi berbasis Problem Based Learning (PBL) dengan misi harian** untuk siswa SMP kelas VII yang mempelajari
+**Game edukasi berbasis model Rigorous Mathematical Thinking (RMT) dengan misi harian** untuk siswa SMP kelas VII yang mempelajari
 **Persamaan Linear Satu Variabel (PLSV)**, untuk memahamkan konsep PLSV dan menumbuhkan **literasi matematika**.
 
 - Berjalan di **browser HP dan laptop**, dioptimalkan untuk HP Android.
@@ -64,7 +64,8 @@ cerita**, **mengubahnya ke bentuk matematika**, dan **memindahkan ruas/mengubah 
 |---|---|
 | [PRD.md](PRD.md) | Tujuan, persona, fitur (FR), non-fungsional (NFR), matriks keterlacakan |
 | [CLAUDE.md](CLAUDE.md) | Panduan teknis & aturan pengembangan |
-| [docs/LEARNING_DESIGN.md](docs/LEARNING_DESIGN.md) | CP & TP, sintaks PBL, literasi matematika, strategi Cognitive Load Theory |
+| [docs/LEARNING_DESIGN.md](docs/LEARNING_DESIGN.md) | CP & TP, model RMT, literasi matematika, strategi Cognitive Load Theory |
+| [docs/RMT.md](docs/RMT.md) | Ringkasan Rigorous Mathematical Thinking & penerapannya di aplikasi |
 | [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) | Misi harian, Mission Map, XP, lencana, streak, tim, leaderboard |
 | [docs/CONTENT_BANK.md](docs/CONTENT_BANK.md) | Peta konten, skema JSON soal, generator & validator |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arsitektur React + Supabase, offline & sinkronisasi |

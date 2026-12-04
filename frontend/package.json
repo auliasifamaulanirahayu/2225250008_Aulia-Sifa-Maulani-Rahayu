@@ -2,7 +2,7 @@
   "name": "math-mission",
   "private": true,
   "version": "0.1.0",
-  "description": "MATH-MISSION: game edukasi PLSV berbasis PBL (PWA)",
+  "description": "MATH-MISSION: game edukasi PLSV berbasis Rigorous Mathematical Thinking (PWA)",
   "type": "module",
   "scripts": {
     "dev": "vite --host",

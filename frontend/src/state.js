@@ -12,6 +12,7 @@ export const DEFAULT_STATS = {
   badges: [],
   counters: {},
   recentM1: 0,
+  journal: [], // jurnal refleksi RMT: [{day, problemId, world, hard, next}] terbaru di depan
 };
 
 export const DEFAULT_SETTINGS = {

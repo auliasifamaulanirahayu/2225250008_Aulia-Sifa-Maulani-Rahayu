@@ -3,13 +3,13 @@
 File ini dibaca Claude Code setiap sesi. Ikuti aturannya saat menulis kode, konten, atau dokumen.
 
 ## Tentang proyek
-MATH-MISSION adalah **PWA game edukasi PLSV** untuk siswa SMP kelas VII, berbasis **Problem Based Learning** dengan
+MATH-MISSION adalah **PWA game edukasi PLSV** untuk siswa SMP kelas VII, berbasis model **Rigorous Mathematical Thinking (RMT)** dengan
 **misi harian**, untuk memahamkan PLSV dan menumbuhkan **literasi matematika**. Ada **Mode Siswa** dan **Mode Guru**.
 Pengguna utama: siswa usia 12–13 tahun dengan **HP Android kelas menengah ke bawah** dan kuota terbatas.
 
 Sumber kebenaran:
 - Kebutuhan produk: [PRD.md](PRD.md) (ID `FR-xx`, `NFR-xx`)
-- Desain pembelajaran: [docs/LEARNING_DESIGN.md](docs/LEARNING_DESIGN.md)
+- Desain pembelajaran: [docs/LEARNING_DESIGN.md](docs/LEARNING_DESIGN.md); model RMT: [docs/RMT.md](docs/RMT.md)
 - Mekanik game: [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)
 - Konten & skema soal: [docs/CONTENT_BANK.md](docs/CONTENT_BANK.md)
 - Arsitektur: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), data: [docs/DATA_MODEL.md](docs/DATA_MODEL.md),
@@ -59,9 +59,9 @@ atau pustaka CSS lain (selain Tailwind) tanpa persetujuan user: bundel harus tet
 content/worlds/*.json        DIHASILKAN oleh content/tools/build_worlds.py — jangan diedit manual
 content/zones/*.json         Learning Zone (8 materi) & Challenge Zone (30 soal); juga DIHASILKAN build_worlds.py
 content/tools/               build_worlds.py, validate_content.py, export_research.py
-supabase/migrations/         skema SQL 0001–0004; perubahan skema = file migrasi BARU (0005_..., dst.) + GRANT bila tabel baru
+supabase/migrations/         skema SQL 0001–0005; perubahan skema = file migrasi BARU (0006_..., dst.) + GRANT bila tabel baru
 supabase/functions/ai-tutor/  Edge Function AI Tutor (Groq; satu-satunya tempat GROQ_API_KEY)
-frontend/src/engine/         logika murni (tanpa React, DOM, atau jaringan) — wajib diuji
+frontend/src/engine/         logika murni (tanpa React, DOM, atau jaringan) — wajib diuji; rmt.js = fase kognitif, refleksi
 frontend/src/components/     ui.jsx, Keypad.jsx, BalanceScale.jsx, GalaxyArt.jsx (planet), TutorChat.jsx
 frontend/src/screens/        Auth, Student, Team, Profile, Settings, Teacher, problem/{Problem,stages}.jsx
 frontend/src/lib/            supabase.js, auth.js, tutor.js (panggil Edge Function)
@@ -112,6 +112,9 @@ npm run dev | npm test | npm run build | npm run preview | npm run e2e
 7. Misi Utama **tanpa batas waktu**.
 8. Leaderboard menampilkan **tim**, bukan peringkat individu.
 9. Tidak ada dekorasi/animasi yang tidak relevan di layar soal (prinsip koherensi).
+10. **Model RMT** ([docs/RMT.md](docs/RMT.md)): setiap tahap terpetakan ke fase Input/Elaborasi/Output (`engine/rmt.js`);
+    setiap misi punya tujuan, makna (`meaning`), dan aturan umum (`principle`); petunjuk dan AI Tutor memediasi lewat
+    pertanyaan, bukan jawaban; siswa diajak berhenti saat coba-coba dan berefleksi setelah soal.
 
 ## Aturan konten
 - Bahasa Indonesia sederhana, kalimat cerita ≤ 15 kata, jumlah kalimat sesuai level, instruksi ≤ 2 kalimat (NFR-08).

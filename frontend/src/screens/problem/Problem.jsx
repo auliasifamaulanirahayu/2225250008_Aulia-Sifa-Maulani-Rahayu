@@ -1,4 +1,6 @@
 // Layar soal: satu tahap per layar (FR-05) — Pahami → Modelkan → Selesaikan → Periksa (→ Tafsirkan) → Jelaskan.
+// RMT: tiap tahap diberi label fase kognitif (Input/Elaborasi/Output); jawaban salah yang cepat berturut-turut
+// (coba-coba) memunculkan pertanyaan mediasi "berhenti sejenak" (engine/rmt.js).
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -6,7 +8,8 @@ import { PROBLEMS, worldOf, TYPE_LABEL } from '../../content.js';
 import { parseEquation, nextStep, explainStep } from '../../engine/equation.js';
 import { Fraction } from '../../engine/fraction.js';
 import { recordAttempt, finishProblem, xpForStage } from '../../game.js';
-import { Screen, Sheet, EmptyState } from '../../components/ui.jsx';
+import { Screen, Sheet, EmptyState, Feedback } from '../../components/ui.jsx';
+import { stageTag, isTrialAndError, pausePrompt } from '../../engine/rmt.js';
 import { TutorChat } from '../../components/TutorChat.jsx';
 import { sfx } from '../../sound.js';
 import { STAGES } from './stages.jsx';
@@ -42,8 +45,8 @@ function hintsFor(name, p, eq) {
   switch (name) {
     case 'understand':
       return [
-        'Diketahui = informasi berupa angka yang tertulis di cerita.',
-        'Yang ditanya biasanya ada di kalimat yang dimulai dengan "Berapa".',
+        'Angka apa saja yang tertulis di cerita? Itulah yang diketahui.',
+        'Kalimat mana yang dimulai dengan "Berapa"? Di situlah yang ditanya.',
         'Baca satu kalimat, cari angkanya, lalu ulangi untuk kalimat berikutnya.',
       ];
     case 'model':
@@ -56,11 +59,11 @@ function hintsFor(name, p, eq) {
       } catch {
         /* abaikan */
       }
-      return ['Tujuan kita: membuat x sendirian di satu ruas.', dyn, p.hints[2]];
+      return ['Apa tujuan kita? Membuat x sendirian di satu ruas.', dyn, p.hints[2]];
     }
     case 'check':
       return [
-        'Ganti setiap x dengan jawabanmu, lalu hitung.',
+        'Ganti setiap x dengan jawabanmu. Berapa hasil ruas kirinya?',
         'Kerjakan perkalian dan pembagian dulu, baru penjumlahan dan pengurangan.',
         'Jika ruas kiri dan kanan hasilnya sama, jawabanmu benar.',
       ];
@@ -104,26 +107,36 @@ function ProblemRunner({ p, mission }) {
   const original = useMemo(() => parseEquation(p.equation), [p]);
   const answer = useMemo(() => Fraction.from(p.solve.answer), [p]);
   const run = useRef({ problem: p, hintsUsed: 0, stages: {}, misconceptions: new Set(), startedAt: Date.now() });
-  const cur = useRef({ attempts: 0, firstTry: true, start: Date.now() });
+  const cur = useRef({ attempts: 0, firstTry: true, start: Date.now(), lastAt: Date.now(), wrongGaps: [], paused: false });
   const currentEq = useRef(original);
   const busy = useRef(false);
   const [idx, setIdx] = useState(0);
   const [hintOpen, setHintOpen] = useState(false);
   const [tutor, setTutor] = useState(null); // {attempted} saat lembar AI Tutor terbuka
   const [hintLevel, setHintLevel] = useState(0);
+  const [pause, setPause] = useState(null); // pertanyaan mediasi saat terdeteksi coba-coba
   const name = stages[idx];
   const isGiven = given.has(name);
 
   useEffect(() => {
-    cur.current = { attempts: 0, firstTry: true, start: Date.now() };
+    cur.current = { attempts: 0, firstTry: true, start: Date.now(), lastAt: Date.now(), wrongGaps: [], paused: false };
     busy.current = false;
     setHintLevel(0);
+    setPause(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [idx]);
 
   async function fail({ answer: ans = '', misconception = null } = {}) {
     cur.current.attempts++;
     cur.current.firstTry = false;
+    const now = Date.now();
+    cur.current.wrongGaps.push(now - cur.current.lastAt);
+    cur.current.lastAt = now;
+    // sekali per tahap: ajak berhenti sejenak bila menjawab salah cepat berturut-turut (RMT: hindari coba-coba)
+    if (!cur.current.paused && isTrialAndError(cur.current.wrongGaps)) {
+      cur.current.paused = true;
+      setPause(pausePrompt(name));
+    }
     if (misconception) run.current.misconceptions.add(misconception);
     sfx.soft();
     await recordAttempt({
@@ -225,6 +238,8 @@ function ProblemRunner({ p, mission }) {
           </li>
         ))}
       </ol>
+      {name !== 'worked' && <p className="mt-1 mb-0 text-center text-xs font-bold tracking-wide text-muted">🧠 {stageTag(name)}</p>}
+      {pause && <Feedback kind="info">{pause}</Feedback>}
       <main className="stage-body">
         <Stage key={idx} ctx={ctx} isGiven={isGiven} />
       </main>

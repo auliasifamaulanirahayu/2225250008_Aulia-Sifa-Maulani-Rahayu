@@ -311,7 +311,7 @@ def main() -> int:
         first = sorted(data["problems"], key=lambda q: q["order"])[:2]
         if [q["type"] for q in first] != ["worked", "faded"]:
             errors.append(f"{f.name}: misi harus dimulai dengan contoh lengkap (worked) lalu contoh bertahap (faded)")
-        for key in ("title", "goal", "intro"):
+        for key in ("title", "goal", "intro", "meaning", "principle"):  # meaning/principle: MLE (RMT)
             if not data.get(key):
                 errors.append(f"{f.name}: field misi '{key}' wajib ada")
         for p in data["problems"]:

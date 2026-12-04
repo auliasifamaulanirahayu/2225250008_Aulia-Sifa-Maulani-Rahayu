@@ -139,3 +139,10 @@ Jalankan **`supabase/migrations/0003_zones.sql`** di SQL Editor (setelah 0001/00
 menolak jawaban Learning Zone dan Challenge Zone (tahap `lesson`/`challenge` belum dikenal), jadi XP-nya belum masuk
 leaderboard. Fitur tetap jalan di HP. Jawaban yang ditolak tetap disimpan di HP dan terkirim otomatis setelah migrasi
 dijalankan. Data lain (soal misi, cadangan progres) tetap terkirim seperti biasa (`store/sync.js → isPermanentError`).
+
+## Refleksi RMT
+
+Jalankan **`supabase/migrations/0005_rmt_reflect.sql`** di SQL Editor (setelah 0001–0004). Migrasi ini menambah tahap
+`reflect` agar refleksi siswa setelah soal tersimpan di server. Sebelum dijalankan, refleksi tetap tersimpan di HP
+(Jurnal Belajar) dan terkirim otomatis setelah migrasi dijalankan. Setelah instruksi AI Tutor diubah, deploy ulang
+Edge Function: `supabase functions deploy ai-tutor`.

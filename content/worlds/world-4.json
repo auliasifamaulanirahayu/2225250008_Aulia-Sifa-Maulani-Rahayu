@@ -4,6 +4,8 @@
   "topic": "Memodelkan soal cerita",
   "emoji": "🛰️",
   "color": "#3156D9",
+  "meaning": "Persamaan adalah alat untuk mengubah cerita sehari-hari menjadi bahasa matematika.",
+  "principle": "Misalkan yang ditanya dengan x, lalu tulis hubungan dalam cerita sebagai persamaan.",
   "goal": [
     "Memisalkan hal yang ditanyakan dengan x.",
     "Menyusun persamaan dari hubungan dalam cerita."

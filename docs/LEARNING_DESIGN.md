@@ -21,17 +21,41 @@ Rujukan buku: *Matematika SMP/MTs Kelas VII* (Dicky Susanto, dkk., 2022, Kemdikb
 | TP6 | Memahami perubahan tanda | Menyelesaikan persamaan dengan bilangan negatif; menjelaskan pindah ruas sebagai hasil operasi kedua ruas | 06 |
 | TP7 | Menyelesaikan PLSV dengan kurung dan pecahan; memecahkan masalah literasi dan menilai kewajaran | Sifat distributif, mengalikan dengan KPK, menafsirkan jawaban | 07 |
 
-## 2. Problem Based Learning (sintaks Arends) dalam misi
+## 2. Model pembelajaran: Rigorous Mathematical Thinking (RMT)
 
-Setiap **Misi Utama** adalah satu masalah kontekstual yang dikerjakan mengikuti lima fase PBL.
+Model pembelajaran MATH-MISSION adalah **RMT** (Kinard & Kozulin, 2008; arahan dosen pembimbing, menggantikan PBL).
+RMT memadukan teori sosiokultural **Vygotsky** (alat psikologis, konsep ilmiah, Learning Activity) dengan **Feuerstein**
+(fungsi kognitif, Mediated Learning Experience). Ringkasan teori dan rincian penerapan: [RMT.md](RMT.md).
 
-| Fase PBL | Wujud di aplikasi |
+### 2.1 Fase fungsi kognitif dan siklus penyelidikan dalam Misi Utama
+
+| Tahap | Fase kognitif | Aktivitas RMT |
+|---|---|---|
+| Pahami | **Input** | Analisis tugas: diketahui, ditanya, informasi tak terpakai |
+| Modelkan | **Elaborasi** | Representasi: memisalkan x, menyusun persamaan |
+| Selesaikan | **Elaborasi** | Manipulasi & perencanaan tindakan: pilih operasi pada kedua ruas sebelum menghitung |
+| Periksa (→ Tafsirkan) | **Output** | Validasi: substitusi, kewajaran, makna di dunia nyata |
+| Jelaskan | **Output** | Bahasa matematika yang presisi |
+| Refleksi (layar Hasil) | — | Refleksi & metakognisi → Jurnal Belajar |
+
+### 2.2 Mediated Learning Experience (MLE)
+
+| Kriteria | Wujud di aplikasi |
 |---|---|
-| 1. Orientasi siswa pada masalah | Kartu cerita bergambar membuka misi ("Kantin sekolah kehabisan uang kembalian…") |
-| 2. Mengorganisasi siswa untuk belajar | Tahap **Pahami**: siswa menandai *Diketahui* dan *Ditanya* |
-| 3. Membimbing penyelidikan | Tahap **Modelkan** dan **Selesaikan** dengan petunjuk bertingkat dan Timbangan Seimbang |
-| 4. Mengembangkan & menyajikan hasil | Siswa menulis kalimat jawaban dan fitur **Jelaskan ke temanmu**; hasil tim tampil di Tantangan Tim |
-| 5. Menganalisis & mengevaluasi proses | Tahap **Periksa** (substitusi, kewajaran) dan ringkasan refleksi di akhir misi |
+| Intensionalitas & resiprositas | Tujuan pembelajaran di halaman misi; siswa merespons setiap tahap dan mendapat umpan balik "mengapa" |
+| Makna | "💡 Mengapa penting?" per misi, mengaitkan konsep sehari-hari dengan konsep ilmiah |
+| Transendensi | "🔁 Aturan umum" per misi, ditampilkan lagi di layar Hasil setiap soal |
+| Mediasi bertahap | Petunjuk bertingkat berupa pertanyaan terpimpin; AI Tutor sebagai mediator; guru memakai diagnosis fase |
+
+### 2.3 Fungsi kognitif yang dilatih secara khusus
+- **Input**: membaca cerita per potong dan menandai diketahui/ditanya.
+- **Elaborasi**: model timbangan untuk hubungan kesepadanan; memilih operasi sebelum menghitung.
+- **Output**: substitusi wajib; menjelaskan alasan; **menghindari coba-coba**. Dua jawaban salah cepat berturut-turut
+  (< 8 detik) memunculkan pertanyaan mediasi "berhenti sejenak".
+
+### 2.4 Diagnosis dan asesmen dinamis
+- Guru melihat tingkat kesalahan per fase Input/Elaborasi/Output dan saran mediasi untuk fase terlemah.
+- Petunjuk bertingkat selama mengerjakan (pola *cake*); pre-test → aplikasi → post-test (pola *sandwich*).
 
 ## 3. Literasi matematika (kerangka PISA 2022)
 

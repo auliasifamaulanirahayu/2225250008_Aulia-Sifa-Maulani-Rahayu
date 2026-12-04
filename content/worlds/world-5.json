@@ -4,6 +4,8 @@
   "topic": "Operasi pada kedua ruas",
   "emoji": "⚖️",
   "color": "#5EE6A0",
+  "meaning": "Dengan langkah yang teratur, soal sulit bisa diselesaikan tanpa coba-coba.",
+  "principle": "Buat x sendirian dengan operasi kebalikan pada kedua ruas, lalu periksa dengan substitusi.",
   "goal": [
     "Menyelesaikan ax + b = c dengan operasi pada kedua ruas.",
     "Menyelesaikan persamaan dengan x di kedua ruas.",

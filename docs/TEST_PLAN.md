@@ -61,7 +61,7 @@ Tabel ini juga dapat dilampirkan pada laporan penelitian.
 |---|---|---|
 | Ahli materi (dosen/guru matematika) | kesesuaian CP/TP, kebenaran konsep, kesesuaian soal dengan literasi matematika, bahasa | Angket skala Likert 1–4/1–5 |
 | Ahli media | tampilan, navigasi, interaktivitas, kemudahan, kinerja di HP | Angket skala Likert |
-| Ahli pembelajaran (opsional) | kesesuaian sintaks PBL dan prinsip cognitive load | Angket skala Likert |
+| Ahli pembelajaran (opsional) | kesesuaian model RMT (fase kognitif, MLE, refleksi) dan prinsip cognitive load | Angket skala Likert |
 
 Kriteria: persentase skor ≥ 61% layak, ≥ 81% sangat layak (sesuaikan dengan acuan yang dipakai pembimbing).
 

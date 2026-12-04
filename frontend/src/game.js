@@ -7,6 +7,7 @@ import { WORLDS, PROBLEMS } from './content.js';
 import { pickDaily, missionComplete, unlockedWorlds } from './engine/mission-picker.js';
 import { stageXp, starsFor, MISSION_XP, ZONE_XP, challengeXp, levelFromXp, todayStr, updateStreak } from './engine/xp.js';
 import { newBadges } from './engine/badges.js';
+import { hardestPhase, encodeReflection, addJournal } from './engine/rmt.js';
 
 export let lastResult = null;
 
@@ -163,9 +164,28 @@ export async function finishProblem(run) {
     badges,
     missionDone,
     nextId: nextProblemId(p),
+    // RMT: umpan balik metakognitif & refleksi (contoh lengkap tidak direfleksikan)
+    hardPhase: hardestPhase(run.stages),
+    reflect: p.type !== 'worked',
+    reflected: false,
   };
   notify();
   return lastResult;
+}
+
+/**
+ * Refleksi setelah soal (RMT: Learning Activity → refleksi; jurnal belajar).
+ * Disimpan di jurnal (cadangan ke server lewat student_state) dan dicatat sebagai percobaan tahap 'reflect'
+ * (migrasi 0005) agar guru/peneliti dapat menganalisisnya. Tanpa XP.
+ */
+export async function recordReflection({ problemId, world, hard, next }) {
+  const answer = encodeReflection(hard, next);
+  state.stats.journal = addJournal(state.stats.journal, { day: todayStr(), problemId, world, hard, next });
+  await saveStats();
+  await recordAttempt({ problemId, world, stage: 'reflect', correct: true, answer });
+  if (lastResult?.problemId === problemId) lastResult.reflected = true;
+  notify();
+  flush();
 }
 
 export async function finishWarmup(items) {

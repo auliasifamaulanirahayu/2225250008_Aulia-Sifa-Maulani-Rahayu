@@ -128,8 +128,11 @@ function findBrowser() {
   await click('Lanjut baca');
   await click('Lanjut baca');
   await waitText('Ketuk yang DIKETAHUI');
+  await waitText('Fase Input · Analisis tugas'); // RMT: label fase kognitif
   await click('Cek', true);
   await waitText('Masih ada');
+  await click('Cek', true); // salah cepat 2× berturut-turut → mediasi "berhenti sejenak"
+  await waitText('berhenti sejenak');
   for (const o of s.understand.known_options.filter((o) => o.correct)) await click(o.text, true);
   await click(s.understand.asked_options.find((o) => o.correct).text, true);
   await shot('07-understand');
@@ -156,6 +159,15 @@ function findBrowser() {
   await waitText('Soal selesai!');
   await shot('09-story-result');
   log('Soal cerita w3-p05: Pahami → Modelkan → Selesaikan → Periksa → Jelaskan: OK');
+  // RMT: transendensi + refleksi → jurnal
+  await waitText('Aturan umum yang kamu pakai');
+  await waitText('Refleksi singkat');
+  await click('Memahami informasi di soal', true);
+  await click('Membaca soal lebih teliti', true);
+  await click('Simpan refleksi', true);
+  await waitText('tersimpan di Jurnal Belajar');
+  await shot('09b-reflection');
+  log('RMT: label fase, mediasi coba-coba, aturan umum, refleksi: OK');
 
   // 5b. Mission 04: tahap Selesaikan sudah diisi (fokus memodelkan)
   await page.goto(base + '#/play/w4-p03');
@@ -195,7 +207,11 @@ function findBrowser() {
     await sleep(700);
     await shot(n);
   }
-  log('Peta, dunia, profil, tim tampil');
+  await page.goto(base + '#/profile');
+  await waitText('Paling menantang: Memahami informasi di soal');
+  await page.goto(base + '#/world/1');
+  await waitText('Mengapa penting?');
+  log('Peta, dunia (makna & aturan umum), profil (jurnal), tim tampil');
 
   // 9. offline
   await page.goto(base + '#/home', { waitUntil: 'networkidle0' });
@@ -318,6 +334,8 @@ function findBrowser() {
   await shot('18-teacher-home');
   await click('VII B (contoh)');
   await waitText('Tingkat kesalahan per tahap');
+  await waitText('Diagnosis fase kognitif (RMT)');
+  await waitText('Saran mediasi');
   await waitText('Miskonsepsi terbanyak');
   await page.click('#ai-tutor');
   await waitText('AI Tutor dinyalakan');

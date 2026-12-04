@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppState } from '../state.js';
 import { BADGES } from '../engine/badges.js';
+import { reflectHardText, reflectNextText } from '../engine/rmt.js';
+import { missionLabel } from '../content.js';
 import { levelInfo, visibleStreak, todayStr } from '../engine/xp.js';
 import { Screen, ConfirmButton, Feedback, toast } from '../components/ui.jsx';
 import { signOut } from '../lib/auth.js';
@@ -83,6 +85,24 @@ export function Profile() {
             </div>
           ))}
         </div>
+      </section>
+      <section className="card">
+        <h2>📓 Jurnal Belajar</h2>
+        {stats.journal?.length ? (
+          <ul className="m-0 list-none p-0 text-sm">
+            {stats.journal.slice(0, 5).map((j, i) => (
+              <li key={`${j.problemId}-${i}`} className="border-b border-line py-2 last:border-0">
+                <small className="text-muted">
+                  {j.day} · {missionLabel(j.world)}
+                </small>
+                <span className="block">Paling menantang: {reflectHardText(j.hard)}</span>
+                <span className="block">Rencanaku: {reflectNextText(j.next)}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted small">Isi refleksi singkat setelah menyelesaikan soal. Catatanmu muncul di sini.</p>
+        )}
       </section>
       <section className="card links">
         <Link to="/settings">⚙️ Pengaturan: musik, suara, tema, avatar, keluar</Link>
@@ -172,7 +192,7 @@ export function About() {
       </header>
       <section className="card">
         <h2>MATH-MISSION</h2>
-        <p>Game edukasi berbasis Problem Based Learning untuk belajar Persamaan Linear Satu Variabel (SMP kelas VII).</p>
+        <p>Game edukasi berbasis model Rigorous Mathematical Thinking (RMT) untuk belajar Persamaan Linear Satu Variabel (SMP kelas VII).</p>
         <p className="muted small">
           Dikembangkan oleh Aulia Sifa Maulani Rahayu, Pendidikan Matematika, Universitas Sultan Ageng Tirtayasa. Versi {__APP_VERSION__}.
         </p>
