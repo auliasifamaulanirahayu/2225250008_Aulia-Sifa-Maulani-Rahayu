@@ -146,11 +146,3 @@ Jalankan **`supabase/migrations/0005_rmt_reflect.sql`** di SQL Editor (setelah 0
 `reflect` agar refleksi siswa setelah soal tersimpan di server. Sebelum dijalankan, refleksi tetap tersimpan di HP
 (Jurnal Belajar) dan terkirim otomatis setelah migrasi dijalankan. Setelah instruksi AI Tutor diubah, deploy ulang
 Edge Function: `supabase functions deploy ai-tutor`.
-
-## Menjaga Supabase tetap aktif (paket gratis)
-
-Supabase menjeda proyek gratis yang 7 hari tidak dipakai; login lalu gagal dengan pesan "tidak ada internet" sampai
-proyek di-**Resume** dari dashboard. Workflow `.github/workflows/keepalive.yml` memanggil RPC publik `check_class`
-(hanya membaca) setiap 3 hari. Isi dua rahasia di GitHub → Settings → Secrets and variables → Actions:
-`SUPABASE_URL` dan `SUPABASE_ANON_KEY` (sama dengan isi `frontend/.env`; kunci publik, bukan `service_role`).
-Uji dari tab Actions → Supabase keep-alive → Run workflow. GitHub mematikan jadwal bila repo 60 hari tanpa commit.
